@@ -1,0 +1,12 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "princehardware-shop-admin",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {"directory":"./public","binding":"ASSETS","run_worker_first":true},
+  "d1_databases":[{"binding":"DB","database_name":"princehardware-business","database_id":"62191b80-8bec-46e3-b918-f5a1fbd8803e","migrations_dir":"migrations"}],
+  "observability":{"enabled":true,"traces":{"enabled":true}}
+}
+

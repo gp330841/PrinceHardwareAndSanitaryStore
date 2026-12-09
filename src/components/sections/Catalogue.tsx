@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { PRODUCT_GROUPS, PRODUCTS, searchProducts, quoteMessage, type QuoteLine } from "@/lib/catalogue";
+import { PRODUCT_GROUPS, PRODUCT_BRANDS, PRODUCTS, searchProducts, quoteMessage, type QuoteLine } from "@/lib/catalogue";
 import { SHOP_INFO } from "@/lib/constants";
 
 export function Catalogue() {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("all");
+  const [brand, setBrand] = useState("all");
   const [lines, setLines] = useState<QuoteLine[]>([]);
   const [note, setNote] = useState("");
   const [limit, setLimit] = useState(12);
-  const results = searchProducts(query, group);
+  const results = searchProducts(query, group, brand);
   const count = lines.length;
   const change = (id: string, quantity: number) => {
     setLines((old) => {
@@ -31,7 +32,7 @@ export function Catalogue() {
         <p className="text-sm font-bold uppercase tracking-wider text-orange-600">Find the right product</p>
         <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">Product catalogue <span lang="hi" className="block text-lg font-medium text-blue-800">सामान खोजें और भाव पूछें</span></h2>
         <p className="mt-3 max-w-2xl text-slate-600">Search in English or Hindi, select your items and send a single WhatsApp quotation request. Prices, sizes and availability will be confirmed by the store.</p>
-        <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_240px]">
+        <div className="mt-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_200px_180px]">
           <label className="block text-sm font-semibold text-slate-800">
             Search products / सामान खोजें
             <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(12); }} placeholder="e.g. Fevicol, पाइप, tala" className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal focus:ring-2 focus:ring-blue-600"/>
@@ -43,6 +44,7 @@ export function Catalogue() {
               {PRODUCT_GROUPS.map(([id, name, hindi]) => <option key={id} value={id}>{name} / {hindi}</option>)}
             </select>
           </label>
+          <label className="block text-sm font-semibold text-slate-800">Brand / ब्रांड<select value={brand} onChange={(e) => { setBrand(e.target.value); setLimit(12); }} className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal"><option value="all">All brands</option>{PRODUCT_BRANDS.map((b) => <option key={b}>{b}</option>)}</select></label>
         </div>
         <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div>
@@ -50,7 +52,7 @@ export function Catalogue() {
               <p role="status" className="text-sm text-slate-600">{results.length} matching products</p>
               <a href="#quote-basket" className="rounded-lg bg-blue-800 px-3 py-2 text-sm font-semibold text-white">Quote list ({count})</a>
             </div>
-            {results.length === 0 && <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center"><p className="font-semibold">No matching products</p><p className="mt-2 text-sm text-slate-600">Try another name or ask the store directly.</p><button type="button" onClick={() => { setQuery(""); setGroup("all"); setLimit(12); }} className="mt-4 underline text-blue-800">Clear filters</button></div>}
+            {results.length === 0 && <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center"><p className="font-semibold">No matching products</p><p className="mt-2 text-sm text-slate-600">Try another name or ask the store directly.</p><button type="button" onClick={() => { setQuery(""); setGroup("all"); setBrand("all"); setLimit(12); }} className="mt-4 underline text-blue-800">Clear filters</button></div>}
             <div className="grid gap-3 sm:grid-cols-2">
               {results.slice(0, limit).map((p) => {
                 const quantity = lines.find((line) => line.id === p.id)?.quantity ?? 0;
@@ -59,8 +61,10 @@ export function Catalogue() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-orange-700">{PRODUCT_GROUPS.find(([id]) => id === p.group)?.[1]}</p>
                     <h3 className="mt-2 text-lg font-bold text-slate-900">{p.name}</h3>
                     <p lang="hi" className="text-sm text-blue-800">{p.hindi}</p>
+                    {p.brand && <p className="mt-2 text-xs font-bold text-slate-700">{p.brand}</p>}
+                    {p.sizes && p.sizes.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{p.sizes.map((size) => <span key={size} className="rounded border border-slate-200 bg-white px-2 py-1 text-xs">{size}</span>)}</div>}
                     <p className="mt-2 flex-1 text-sm text-slate-600">{p.details}</p>
-                    <p className="mt-3 text-xs text-slate-500">Unit: {p.unit} · Ask for price</p>
+                    <p className="mt-3 text-xs text-slate-500">Unit: {p.unit} · Enquire for price</p>
                     <button type="button" onClick={() => change(p.id, quantity + 1)} disabled={quantity >= 999} className="mt-4 min-h-11 rounded-lg bg-blue-800 px-3 py-2 font-semibold text-white hover:bg-blue-900 disabled:opacity-50">{quantity ? "Add more (" + quantity + ")" : "Add to quote"}</button>
                   </article>
                 );

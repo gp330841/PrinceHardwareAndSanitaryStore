@@ -23,3 +23,12 @@ test("invalid quote lines are excluded", () => {
   assert.ok(!message.includes("Padlock"));
   assert.ok(!message.includes("unknown"));
 });
+
+test("catalogue hides private prices and supports brand/size search", () => {
+  assert.ok(PRODUCTS.length >= 55);
+  assert.ok(searchProducts("पारस", "pipes", "Paras").length >= 5);
+  assert.ok(searchProducts("250 g", "adhesives", "Fevicol").some(p => p.id === "fevicol-sh"));
+  for (const p of PRODUCTS) {
+    for (const key of ["selling", "price", "purchasePrice", "stock", "cost"]) assert.ok(!(key in p));
+  }
+});
