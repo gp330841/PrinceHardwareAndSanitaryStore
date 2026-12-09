@@ -4,7 +4,7 @@ A modern, responsive website for **Prince Hardware & Sanitary Store** built with
 
 ## 🛠️ Tech Stack
 
-- **Next.js 14** (App Router) — React framework
+- **Next.js 16** (App Router) — React framework
 - **TypeScript** — Type-safe development
 - **Tailwind CSS** — Utility-first styling
 - **Lucide React** — Beautiful icons
@@ -13,7 +13,7 @@ A modern, responsive website for **Prince Hardware & Sanitary Store** built with
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ installed
+- Node.js 20.9+ installed
 - npm or yarn
 
 ### Development
@@ -36,26 +36,26 @@ npm run build
 
 This generates a static site in the `out/` directory.
 
-## ☁️ Deploy to Cloudflare Pages
+## Deploy to existing Cloudflare Worker
 
-### Option 1: Git Integration (Recommended)
-1. Push this repo to **GitHub** or **GitLab**
-2. Go to [Cloudflare Pages](https://pages.cloudflare.com/)
-3. Click **"Create a project"** → **"Connect to Git"**
-4. Select your repository
-5. Set build settings:
-   - **Build command**: `npm run build`
-   - **Build output directory**: `out`
-6. Click **"Save and Deploy"**
+The site is a static export, hosted as Worker static assets. The existing `wrangler.jsonc` targets `princehardwareandsanitarystore` and serves `out/`.
 
-Every push to `main` will auto-deploy! 🎉
+```bash
+npm ci
+npm run lint
+npm run build
+npx wrangler login
+# Preview locally before deployment
+npx wrangler dev
+# Only after review and successful validation:
+npx wrangler deploy
+```
 
-### Option 2: Direct Upload
-1. Run `npm run build`
-2. Go to [Cloudflare Pages](https://pages.cloudflare.com/)
-3. Click **"Create a project"** → **"Direct Upload"**
-4. Drag and drop the `out/` folder
-5. Done!
+Live URL: https://princehardwareandsanitarystore.yogeshwarpatel24.workers.dev/
+
+The public catalogue lives in `src/lib/catalogue.ts`. It is an enquiry list, not a live inventory; confirm stock, sizes and prices with the store. Never commit purchase prices, customer balances, supplier invoices or credentials to this public repository. The quotation basket is held in browser memory and opens WhatsApp for manual sending.
+
+A future private inventory portal needs server-side authentication and authorization, a separate API and database, backups, and stock reconciliation before launch.
 
 ## ✏️ Customizing Shop Details
 
