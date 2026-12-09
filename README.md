@@ -102,3 +102,5 @@ src/
 ## 📄 License
 
 Private — built for Prince Hardware & Sanitary Store.
+
+The public catalogue now loads published items from the Business Desk database via a restricted Worker service endpoint; run the staff portal and the public Worker together for local end-to-end development. The static catalogue in `src/lib/catalogue.ts` is the original migration seed and search helper, not the production source of truth. No purchase/selling prices or stock quantities belong in the public API.

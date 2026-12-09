@@ -84,18 +84,18 @@ export const PRODUCT_BRANDS = [...new Set(PRODUCTS.flatMap(p => p.brand ? [p.bra
 
 export type QuoteLine = { id: string; quantity: number };
 
-export function searchProducts(query: string, group: string = "all", brand: string = "all"): Product[] {
+export function searchProducts(query: string, group: string = "all", brand: string = "all", products: readonly Product[] = PRODUCTS): Product[] {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return PRODUCTS.filter((p) => {
+  return products.filter((p) => {
     const labels = PRODUCT_GROUPS.find(([id]) => id === p.group)?.slice(1).join(" ") ?? "";
     const haystack = [p.name, p.hindi, p.details, p.keywords, p.brand, p.sizes?.join(" "), labels].join(" ").toLowerCase();
     return (group === "all" || group === p.group) && (brand === "all" || p.brand === brand) && terms.every((term) => haystack.includes(term));
   });
 }
 
-export function quoteMessage(lines: readonly QuoteLine[], note: string): string {
+export function quoteMessage(lines: readonly QuoteLine[], note: string, products: readonly Product[] = PRODUCTS): string {
   const items = lines.flatMap(({ id, quantity }) => {
-    const product = PRODUCTS.find((p) => p.id === id);
+    const product = products.find((p) => p.id === id);
     if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 999) return [];
     return [product.name + " — " + quantity + " " + product.unit];
   });

@@ -32,3 +32,10 @@ test("catalogue hides private prices and supports brand/size search", () => {
     for (const key of ["selling", "price", "purchasePrice", "stock", "cost"]) assert.ok(!(key in p));
   }
 });
+
+test('quote search accepts the live published catalogue instead of the seed', () => {
+  const live = [{id:'custom-widget',name:'Custom widget',hindi:'',group:'hardware',details:'Custom item',unit:'pcs',brand:'Custom'}];
+  assert.equal(searchProducts('custom','hardware','Custom',live).length,1);
+  assert.match(quoteMessage([{id:'custom-widget',quantity:2}],'',live),/Custom widget — 2 pcs/);
+  assert.doesNotMatch(quoteMessage([{id:'lock',quantity:2}],'',live),/Padlock/);
+});

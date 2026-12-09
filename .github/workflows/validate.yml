@@ -18,3 +18,7 @@ jobs:
       - run: node --experimental-strip-types --test tests/catalogue.test.mjs
       - run: npm run lint
       - run: npm run build
+      - run: npm ci --prefix shop-admin
+      - run: npm test --prefix shop-admin
+      - run: npm run build --prefix shop-admin
+
