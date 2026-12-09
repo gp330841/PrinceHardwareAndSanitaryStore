@@ -11,7 +11,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { name: "Home", href: "#home" },
-  { name: "Products", href: "#categories" },
+  { name: "Products", href: "#catalogue" },
   { name: "About", href: "#about" },
   { name: "Brands", href: "#brands" },
   { name: "Reviews", href: "#reviews" },
