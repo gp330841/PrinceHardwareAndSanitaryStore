@@ -99,5 +99,5 @@ export function quoteMessage(lines: readonly QuoteLine[], note: string): string 
     if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 999) return [];
     return [product.name + " — " + quantity + " " + product.unit];
   });
-  return ["Namaste Prince Hardware, please share price and availability for:", ...items.map((item, i) => (i + 1) + ". " + item), ...(note.trim() ? ["Details: " + note.trim().slice(0, 300)] : [])].join("\n");
+  return ["Hello Prince Hardware, please share price and availability for:", ...items.map((item, i) => (i + 1) + ". " + item), ...(note.trim() ? ["Details: " + note.trim().slice(0, 300)] : [])].join("\n");
 }

@@ -27,7 +27,7 @@ export const SHOP_INFO = {
 
   // Address
   address: {
-    street: "Primary school ke, 100 meter aage",
+    street: "100 metres past the primary school",
     area: "Barwa Vidyapati",
     city: "Maharajganj",
     state: "Uttar Pradesh",
@@ -170,14 +170,14 @@ export const TESTIMONIALS = [
   {
     name: "Shakti Singh",
     rating: 5,
-    text: "First time gya tha, lekin experience itna accha raha ki ab yahi se hi saman lunga 👌 Nice experience 👌",
-    location: "Verified Google Review",
+    text: "It was my first visit, and the experience was so good that I will buy my supplies here from now on. A great experience!",
+    location: "Verified Google Review (English translation)",
   },
   {
     name: "Dheeraj Patel",
     rating: 5,
-    text: "Sikrpur ki sabse achi dukan, bhai ne saman achi quality ki rakhi h, baki logo ke jaise nahi, baki log saman to khrab de rhe h per paisa original ka le rhe h. Genuine quality and honest price!",
-    location: "Local Customer · Shikarpur",
+    text: "The best shop in Shikarpur. The owner stocks good-quality products, unlike others who charge genuine-product prices for inferior goods. Genuine quality and honest prices!",
+    location: "Shikarpur customer (English translation)",
   },
   {
     name: "Yogeshwar Patel",

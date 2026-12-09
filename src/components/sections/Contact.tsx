@@ -32,9 +32,6 @@ export function Contact() {
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
             Visit Our Store
           </h2>
-          <p className="mt-1 text-lg font-medium text-blue-800">
-            {SHOP_INFO.nameHindi}
-          </p>
           <p className="mt-2 text-base sm:text-lg text-gray-600">
             We are here to help you with all your hardware and sanitary requirements.
           </p>

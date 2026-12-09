@@ -56,11 +56,6 @@ export function Hero() {
             {SHOP_INFO.name}
           </h1>
 
-          {/* Hindi name */}
-          <p className="mt-2 text-xl sm:text-2xl font-bold text-orange-400">
-            {SHOP_INFO.nameHindi}
-          </p>
-
           {/* Subheading */}
           <p className="mt-4 sm:mt-5 text-lg sm:text-xl font-semibold text-blue-100 leading-snug">
             {SHOP_INFO.tagline}

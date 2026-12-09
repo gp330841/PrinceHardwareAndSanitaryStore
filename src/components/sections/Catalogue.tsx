@@ -30,21 +30,21 @@ export function Catalogue() {
     <section id="catalogue" className="bg-white py-16 sm:py-20 scroll-mt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-sm font-bold uppercase tracking-wider text-orange-600">Find the right product</p>
-        <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">Product catalogue <span lang="hi" className="block text-lg font-medium text-blue-800">सामान खोजें और भाव पूछें</span></h2>
-        <p className="mt-3 max-w-2xl text-slate-600">Search in English or Hindi, select your items and send a single WhatsApp quotation request. Prices, sizes and availability will be confirmed by the store.</p>
+        <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">Product catalogue</h2>
+        <p className="mt-3 max-w-2xl text-slate-600">Search for products, select your items and send a single WhatsApp quotation request. Prices, sizes and availability will be confirmed by the store.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_200px_180px]">
           <label className="block text-sm font-semibold text-slate-800">
-            Search products / सामान खोजें
-            <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(12); }} placeholder="e.g. Fevicol, पाइप, tala" className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal focus:ring-2 focus:ring-blue-600"/>
+            Search products
+            <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(12); }} placeholder="e.g. Fevicol, pipe, padlock" className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal focus:ring-2 focus:ring-blue-600"/>
           </label>
           <label className="block text-sm font-semibold text-slate-800">
-            Category / श्रेणी
+            Category
             <select value={group} onChange={(e) => { setGroup(e.target.value); setLimit(12); }} className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal">
               <option value="all">All categories</option>
-              {PRODUCT_GROUPS.map(([id, name, hindi]) => <option key={id} value={id}>{name} / {hindi}</option>)}
+              {PRODUCT_GROUPS.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
             </select>
           </label>
-          <label className="block text-sm font-semibold text-slate-800">Brand / ब्रांड<select value={brand} onChange={(e) => { setBrand(e.target.value); setLimit(12); }} className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal"><option value="all">All brands</option>{PRODUCT_BRANDS.map((b) => <option key={b}>{b}</option>)}</select></label>
+          <label className="block text-sm font-semibold text-slate-800">Brand<select value={brand} onChange={(e) => { setBrand(e.target.value); setLimit(12); }} className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base font-normal"><option value="all">All brands</option>{PRODUCT_BRANDS.map((b) => <option key={b}>{b}</option>)}</select></label>
         </div>
         <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div>
@@ -60,7 +60,6 @@ export function Catalogue() {
                   <article key={p.id} className="flex flex-col rounded-xl border border-slate-200 bg-slate-50 p-4">
                     <p className="text-xs font-semibold uppercase tracking-wide text-orange-700">{PRODUCT_GROUPS.find(([id]) => id === p.group)?.[1]}</p>
                     <h3 className="mt-2 text-lg font-bold text-slate-900">{p.name}</h3>
-                    <p lang="hi" className="text-sm text-blue-800">{p.hindi}</p>
                     {p.brand && <p className="mt-2 text-xs font-bold text-slate-700">{p.brand}</p>}
                     {p.sizes && p.sizes.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{p.sizes.map((size) => <span key={size} className="rounded border border-slate-200 bg-white px-2 py-1 text-xs">{size}</span>)}</div>}
                     <p className="mt-2 flex-1 text-sm text-slate-600">{p.details}</p>
